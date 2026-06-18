@@ -1,0 +1,504 @@
+{
+  "name": "schedule post",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "806ad2fa-eb55-417e-a583-2b84de400f84",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "Scheduled",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        416
+      ],
+      "id": "b8a37a30-3024-4372-ad91-77433f04e68f",
+      "name": "Check Status"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "time-check-1",
+              "leftValue": "={{ new Date().toISOString() }}",
+              "rightValue": "={{ $json.scheduled_at }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "afterOrEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        416
+      ],
+      "id": "ea348a5a-2aad-4661-a308-d6124ebbc026",
+      "name": "Check Time"
+    },
+    {
+      "parameters": {
+        "authentication": "communityManagement",
+        "person": "2Tj40Bd2Q9",
+        "text": "={{ $json.post_text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        768,
+        416
+      ],
+      "id": "376e954d-3dc8-44eb-b12c-1c80e116285c",
+      "name": "Create LinkedIn Post",
+      "credentials": {
+        "linkedInCommunityManagementOAuth2Api": {
+          "id": "Ts6Et5sAIEmFOKKH",
+          "name": "LinkedIn account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1GhEiPvdOiny-dBVfEjyMSpXjllnGgcu7eq8k5Fd5Spg",
+          "mode": "list",
+          "cachedResultName": "poste schedule",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GhEiPvdOiny-dBVfEjyMSpXjllnGgcu7eq8k5Fd5Spg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2113984823,
+          "mode": "list",
+          "cachedResultName": "post schedule"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "post_id": "={{ $('Google Sheets Trigger1').item.json.post_id }}",
+            "status": "posted"
+          },
+          "matchingColumns": [
+            "post_id"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_article_url",
+              "displayName": "source_article_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "chart_url",
+              "displayName": "chart_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "post_text",
+              "displayName": "post_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scheduled_at",
+              "displayName": "scheduled_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "post_number",
+              "displayName": "post_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "original_post_id",
+              "displayName": "original_post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linkedin_post_url",
+              "displayName": "linkedin_post_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "published_at",
+              "displayName": "published_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        992,
+        416
+      ],
+      "id": "7099828f-d25d-4a80-b9a6-3d72fa8fe547",
+      "name": "Update Status to Posted",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qoVMxaEspdZBCmwz",
+          "name": "Google Sheets account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1GhEiPvdOiny-dBVfEjyMSpXjllnGgcu7eq8k5Fd5Spg",
+          "mode": "list",
+          "cachedResultName": "poste schedule",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GhEiPvdOiny-dBVfEjyMSpXjllnGgcu7eq8k5Fd5Spg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2113984823,
+          "mode": "list",
+          "cachedResultName": "post schedule",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GhEiPvdOiny-dBVfEjyMSpXjllnGgcu7eq8k5Fd5Spg/edit#gid=2113984823"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        416
+      ],
+      "id": "a0c1b237-2041-496f-9c1a-40739f4c86af",
+      "name": "Google Sheets Trigger1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "sgI3VXlZPxxIsYIn",
+          "name": "Google Sheets Trigger account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.apiflash.com/v1/urltoimage",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_key",
+              "value": "d6ab19937c0148e6b27dea3a8f9e44d4"
+            },
+            {
+              "name": "url",
+              "value": "={{ $json.chart_url }}"
+            },
+            {
+              "name": "format",
+              "value": "png"
+            },
+            {
+              "name": "width",
+              "value": "1200"
+            },
+            {
+              "name": "height",
+              "value": "630"
+            },
+            {
+              "name": "delay",
+              "value": "3"
+            },
+            {
+              "name": "wait_until",
+              "value": "page_loaded"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        336
+      ],
+      "id": "0b8fc89d-95b4-4b4f-8fcf-25e7a5891ee6",
+      "name": "Generate Chart Screenshot1"
+    },
+    {
+      "parameters": {
+        "sendTo": "mohyuddinrao.dev@gmail.com",
+        "subject": "= =✅ LinkedIn Post Published",
+        "message": "=<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>LinkedIn Post Published</title>\n    <style>\n        * { margin: 0; padding: 0; box-sizing: border-box; }\n        \n        body { \n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; \n            background: #f5f5f5;\n            padding: 20px; \n            line-height: 1.6;\n        }\n        \n        .email-container {\n            max-width: 500px;\n            margin: 0 auto;\n            background: #ffffff;\n            border-radius: 12px;\n            overflow: hidden;\n            box-shadow: 0 4px 20px rgba(0,0,0,0.1);\n        }\n        \n        .header {\n            background: linear-gradient(135deg, #0077b5, #004182);\n            color: white;\n            padding: 30px 20px;\n            text-align: center;\n        }\n        \n        .header h1 {\n            font-size: 22px;\n            font-weight: 600;\n            margin-bottom: 5px;\n        }\n        \n        .status-badge {\n            background: #28a745;\n            color: white;\n            padding: 6px 16px;\n            border-radius: 20px;\n            font-size: 12px;\n            font-weight: 600;\n            display: inline-block;\n            margin-top: 10px;\n        }\n        \n        .content {\n            padding: 25px 20px;\n        }\n        \n        .info-item {\n            margin-bottom: 15px;\n            padding-bottom: 12px;\n            border-bottom: 1px solid #eee;\n        }\n        \n        .info-item:last-child {\n            border-bottom: none;\n            margin-bottom: 0;\n        }\n        \n        .info-label {\n            font-size: 11px;\n            font-weight: 600;\n            color: #666;\n            text-transform: uppercase;\n            letter-spacing: 0.5px;\n            margin-bottom: 4px;\n        }\n        \n        .info-value {\n            font-size: 14px;\n            color: #333;\n        }\n        \n        .post-text {\n            background: #f8f9fa;\n            border-left: 3px solid #0077b5;\n            padding: 15px;\n            border-radius: 0 8px 8px 0;\n            font-style: italic;\n            color: #555;\n            line-height: 1.5;\n        }\n        \n        .view-link {\n            display: inline-block;\n            background: #0077b5;\n            color: white;\n            padding: 10px 20px;\n            border-radius: 6px;\n            text-decoration: none;\n            font-weight: 600;\n            font-size: 14px;\n            margin-top: 15px;\n            transition: background 0.3s ease;\n        }\n        \n        .view-link:hover {\n            background: #004182;\n        }\n        \n        .footer {\n            background: #f8f9fa;\n            padding: 15px 20px;\n            text-align: center;\n            color: #666;\n            font-size: 12px;\n            border-top: 1px solid #eee;\n        }\n        \n        @media (max-width: 500px) {\n            body { padding: 10px; }\n            .header { padding: 25px 15px; }\n            .content { padding: 20px 15px; }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"email-container\">\n        <div class=\"header\">\n            <h1>✅ LinkedIn Post Published</h1>\n            <div class=\"status-badge\">Auto-Posted</div>\n        </div>\n\n        <div class=\"content\">\n            <div class=\"info-item\">\n                <div class=\"info-label\">Row ID</div>\n                <div class=\"info-value\">#{{ $('Google Sheets Trigger1').first().json.row_number }}</div>\n            </div>\n\n            <div class=\"info-item\">\n                <div class=\"info-label\">Published Time</div>\n                <div class=\"info-value\">{{ new Date().toLocaleString('en-US', { \n                    month: 'short', \n                    day: 'numeric', \n                    hour: '2-digit', \n                    minute: '2-digit' \n                }) }}</div>\n            </div>\n\n            <div class=\"info-item\">\n                <div class=\"info-label\">Post Content</div>\n                <div class=\"post-text\">\n                    {{ $('Google Sheets Trigger1').first().json.post_text ? $('Google Sheets Trigger1').first().json.post_text.substring(0, 200) : 'Post content processed successfully' }}{{ $('Google Sheets Trigger1').first().json.post_text && $('Google Sheets Trigger1').first().json.post_text.length > 200 ? '...' : '' }}\n                </div>\n            </div>\n\n\n        </div>\n\n        <div class=\"footer\">\n            LinkedIn Automation • Post ID: {{ $('Google Sheets Trigger1').first().json.post_id }}\n        </div>\n    </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1216,
+        416
+      ],
+      "id": "3d947007-118a-42a2-bf02-a858196f5261",
+      "name": "posted mail",
+      "webhookId": "2b5c440f-476f-42a5-906b-814a72200551",
+      "executeOnce": false,
+      "retryOnFail": false,
+      "maxTries": 2,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Clv4ps7HtHaMoWom",
+          "name": "Gmail account 11"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "76d98ab2-b650-4a4c-a8b5-bc93a3ceb265",
+      "name": "Merge Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        528,
+        416
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "Check Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Time": {
+      "main": [
+        [
+          {
+            "node": "Generate Chart Screenshot1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create LinkedIn Post": {
+      "main": [
+        [
+          {
+            "node": "Update Status to Posted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Chart Screenshot1": {
+      "main": [
+        [
+          {
+            "node": "Merge Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Status to Posted": {
+      "main": [
+        [
+          {
+            "node": "posted mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Data": {
+      "main": [
+        [
+          {
+            "node": "Create LinkedIn Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e8b20a3b-b009-4dd0-a4df-5c5dea5e217d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ce058d813987209c3ad213c688f6fdc668e27e51985abf5d55a26e4e7104f8e5"
+  },
+  "id": "JDvmk0eyFL5oiRQO",
+  "tags": []
+}
